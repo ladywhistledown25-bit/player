@@ -652,6 +652,55 @@ body::after {
    pantalla. Se limitan al alto de la ventana y el interior hace scroll. */
 .popover__content { max-height: calc(100dvh - 24px); }
 .popover__inner { overflow-y: auto; overscroll-behavior: contain; }
+
+/* Cambiar de personaje: cuadrícula de avatares redondos en lugar de lista.
+   El nombre aparece debajo de la cuadrícula al pasar el ratón (o con el
+   teclado), así no se corta en los bordes del menú. */
+.characterSwitcher__characterList {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 10px 4px !important;
+  position: relative;
+  padding: 4px 14px 34px;
+}
+.characterSwitcher__characterButton {
+  justify-content: center !important;
+  width: auto !important;
+  padding: 3px !important;
+  background: none !important;
+  border-radius: 50% !important;
+}
+.characterSwitcher__characterButton .avatar {
+  width: 46px !important; height: 46px !important;
+  border-radius: 50% !important; overflow: hidden;
+  border: 2px solid var(--dh-line) !important;
+  transition: border-color .2s, box-shadow .2s, transform .2s, filter .2s;
+}
+.characterSwitcher__characterButton:hover .avatar,
+.characterSwitcher__characterButton:focus-visible .avatar {
+  border-color: var(--dh-neon) !important;
+  box-shadow: var(--dh-btn-glow);
+  transform: scale(1.08);
+}
+.characterSwitcher__characterButton:focus-visible { outline: none !important; }
+/* Personajes en borrador: más apagados y con el borde discontinuo */
+.characterSwitcher__characterButton:has(> :nth-child(3)) .avatar {
+  filter: grayscale(.7) opacity(.7);
+  border-style: dashed !important;
+}
+.characterSwitcher__characterButton > :nth-child(3) { display: none !important; }
+/* Etiqueta con el nombre */
+.characterSwitcher__characterName {
+  position: absolute; left: 14px; right: 14px; bottom: 6px;
+  display: block !important;
+  text-align: center;
+  font: 500 12px/1.4 var(--dh-font-head) !important; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--dh-heading) !important;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s;
+}
+.characterSwitcher__characterButton:hover .characterSwitcher__characterName,
+.characterSwitcher__characterButton:focus-visible .characterSwitcher__characterName { opacity: 1; }
 .sceneExtraFilters__legend { color: var(--dh-text-mute) !important; }
 
 /* ---------- Lista de escenas (temas) ---------- */
